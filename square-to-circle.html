@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square to Circle Animation</title>
+<style>
+  :root {
+    --bg: #e8ecef;
+    --text: #1f2a33;
+    --box-start: #2f6f73;
+    --box-end: #e0a526;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10171d;
+      --text: #eef2f4;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  /* Box: shuru mein square hai (border-radius: 0) */
+  .box {
+    width: 160px;
+    height: 160px;
+    background: var(--box-start);
+    border-radius: 0;
+
+    /* animation: naam | time | speed curve | infinite | aana-jaana */
+    animation: squareToCircle 3s ease-in-out infinite alternate;
+  }
+
+  /* CSS3 @keyframes: 0% par square, 100% par circle */
+  @keyframes squareToCircle {
+    0% {
+      border-radius: 0;          /* square */
+      background: var(--box-start);
+      transform: rotate(0deg);
+    }
+    100% {
+      border-radius: 50%;        /* circle */
+      background: var(--box-end);
+      transform: rotate(180deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .box { animation-duration: 8s; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Square box → Circle (CSS3 @keyframes)</h1>
+  <div class="box" role="img" aria-label="A square that morphs into a circle and back"></div>
+
+</body>
+</html>

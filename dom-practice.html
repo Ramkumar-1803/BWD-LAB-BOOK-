@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript DOM Practice</title>
+<style>
+  :root {
+    --bg: #e8ecef;
+    --card: #ffffff;
+    --text: #1f2a33;
+    --sub: #5b6b77;
+    --teal: #2f6f73;
+    --amber: #e0a526;
+    --border: #b8c4cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10171d; --card: #1b252d; --text: #eef2f4; --sub: #9fb0bb; --border: #3a4955; }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+
+  h1 { text-align: center; font-size: 24px; margin: 0 0 22px; }
+
+  .wrap { max-width: 560px; margin: 0 auto; display: grid; gap: 16px; }
+
+  .task {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  }
+  .task h2 { margin: 0 0 10px; font-size: 15px; color: var(--sub); font-weight: 600; }
+  .task p { margin: 0 0 12px; font-size: 18px; min-height: 1.4em; }
+
+  button {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--teal);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.08s;
+  }
+  button:hover { background: #265a5d; }
+  button:active { transform: scale(0.97); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-red  { background: #c0392b; }
+  .btn-red:hover  { background: #a02e1f; }
+  .btn-blue { background: #1f5fbf; }
+  .btn-blue:hover { background: #184a96; }
+
+  .inputs { display: flex; gap: 10px; margin-bottom: 12px; }
+  input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+  }
+
+  #box {
+    width: 100%;
+    height: 90px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: #cfd8de;
+    transition: background 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<h1>JavaScript DOM Practice</h1>
+
+<main class="wrap">
+
+  <!-- 1. Change paragraph text -->
+  <section class="task">
+    <h2>1. Change text</h2>
+    <p id="message">This is the original message.</p>
+    <button type="button" onclick="changeMessage()">Change message</button>
+  </section>
+
+  <!-- 2. Change color (red or blue) -->
+  <section class="task">
+    <h2>2. Change color</h2>
+    <p id="title">This is the title paragraph.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-red" onclick="changeTitleColor('red')">Make red</button>
+      <button type="button" class="btn-blue" onclick="changeTitleColor('blue')">Make blue</button>
+    </div>
+  </section>
+
+  <!-- 3. Current date and time -->
+  <section class="task">
+    <h2>3. Date and time</h2>
+    <p id="date">Click the button to see the date and time.</p>
+    <button type="button" onclick="showDate()">Show date and time</button>
+  </section>
+
+  <!-- 4. Sum of two numbers -->
+  <section class="task">
+    <h2>4. Add two numbers</h2>
+    <div class="inputs">
+      <input type="number" id="num1" placeholder="Number 1" aria-label="Number 1">
+      <input type="number" id="num2" placeholder="Number 2" aria-label="Number 2">
+    </div>
+    <p id="sumResult">Sum will appear here.</p>
+    <button type="button" onclick="addNumbers()">Add</button>
+  </section>
+
+  <!-- 5. Change box background -->
+  <section class="task">
+    <h2>5. Change box color</h2>
+    <div id="box" role="img" aria-label="Color box"></div>
+    <button type="button" onclick="changeBoxColor()">Change box color</button>
+  </section>
+
+</main>
+
+<script>
+  // 1. Paragraph (id="message") ka text change karna
+  function changeMessage() {
+    const message = document.getElementById("message");
+    message.textContent = "The message has been changed!";
+  }
+
+  // 2. Paragraph (id="title") ka color red ya blue karna
+  function changeTitleColor(color) {
+    const title = document.getElementById("title");
+    title.style.color = color;
+  }
+
+  // 3. Paragraph (id="date") mein current date aur time dikhana
+  function showDate() {
+    const dateEl = document.getElementById("date");
+    dateEl.textContent = new Date().toLocaleString();
+  }
+
+  // 4. num1 aur num2 padh kar unka sum dikhana
+  function addNumbers() {
+    const num1 = document.getElementById("num1").value;
+    const num2 = document.getElementById("num2").value;
+    const result = document.getElementById("sumResult");
+
+    if (num1 === "" || num2 === "") {
+      result.textContent = "Please enter both numbers.";
+      return;
+    }
+    const sum = Number(num1) + Number(num2);
+    result.textContent = "Sum = " + sum;
+  }
+
+  // 5. Box (id="box") ka background color change karna
+  const boxColors = ["#e0a526", "#2f6f73", "#d4553f", "#5b6abf", "#6bbf8a"];  // colors ki list
+  let colorIndex = 0;                                                         // abhi kaun sa color
+
+  function changeBoxColor() {
+    const box = document.getElementById("box");
+    box.style.backgroundColor = boxColors[colorIndex];
+    colorIndex = (colorIndex + 1) % boxColors.length;   // agla color, last ke baad wapas pehla
+  }
+</script>
+</body>
+</html>
